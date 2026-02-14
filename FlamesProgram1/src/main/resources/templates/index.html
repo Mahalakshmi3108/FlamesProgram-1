@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<body th:style="'background: linear-gradient(to top, #ffe6f2 50%, #d0f0fd 50%); transition: background 0.5s;'">
+<meta charset="UTF-8">
+<title>FLAMES Calculator</title>
+<style>
+body { font-family: Arial; text-align:center; background:#fdf6f9; padding-top:50px; }
+form { background:white; padding:25px; display:inline-block; border-radius:10px; box-shadow:0 4px 10px rgba(0,0,0,0.1); }
+input { padding:10px; width:200px; border-radius:5px; border:1px solid #ccc; }
+button { margin-top:15px; background:hotpink; color:white; border:none; padding:10px 25px; border-radius:5px; font-size:16px; cursor:pointer; }
+
+.result { margin-top:25px; font-size:28px; }
+
+
+</style>
+</body>
+</head>
+<body>
+
+<h2>💖 FLAMES Calculator 💖</h2>
+
+<form th:action="@{/calculate}" method="post">
+    <input type="text" name="boyName" placeholder="Boy Name" required><br><br>
+    <input type="text" name="girlName" placeholder="Girl Name" required><br><br>
+    <button type="submit">Calculate</button>
+</form>
+
+<div class="result" th:if="${result != null}">
+    <p>Result: <b th:text="${result}"></b></p>
+    <p style="font-size:50px;" th:text="${emoji}"></p>
+</div>
+
+</body>
+</html>
